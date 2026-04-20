@@ -8,3 +8,5 @@ riderModule.iml
 .idea/
 **/.idea/
 *.iml
+
+*.DotSettings.user
