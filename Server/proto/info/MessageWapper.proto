@@ -1,0 +1,36 @@
+syntax = "proto3";
+
+package festival.info;
+option java_outer_classname = "GenericMessageWrapper";
+option csharp_namespace = "GUI_MPP.info";
+
+import "info/LoginRequest.proto";
+import "info/User.proto";
+import "info/PerformanceList.proto";
+import "info/SearchRequest.proto";
+import "info/PurchaseRequest.proto";
+
+message GenericMessage{
+  MessageType type = 1;
+  oneof payload{
+    LoginRequest loginRequest = 2;
+    User user = 3;
+    PerformanceList performances = 4;
+    SearchRequest searchRequest = 5;
+    PurchaseRequest purchaseRequest = 6;
+  }
+}
+
+enum MessageType{
+  LOGIN = 0;
+  LOGIN_RESPONSE = 1;
+
+  GET_ALL = 2;
+  GET_ALL_RESPONSE = 3;
+
+  SEARCH = 4;
+  SEARCH_RESPONSE = 5;
+
+  PURCHASE = 6;
+  PURCHASE_RESPONSE = 7;
+}

@@ -1,0 +1,9 @@
+syntax = "proto3";
+
+package festival.info;
+option java_outer_classname = "SearchMessage";
+option csharp_namespace = "GUI_MPP.info";
+
+message SearchRequest{
+  string date = 1;
+}

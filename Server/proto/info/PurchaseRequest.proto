@@ -1,0 +1,11 @@
+syntax = "proto3";
+
+package festival.info;
+option java_outer_classname = "PurchaseMessage";
+option csharp_namespace = "GUI_MPP.info";
+
+message PurchaseRequest{
+  int32 performanceId = 1;
+  string buyerName = 2;
+  int32 seats = 3;
+}

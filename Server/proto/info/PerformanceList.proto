@@ -1,0 +1,11 @@
+syntax = "proto3";
+
+package festival.info;
+option java_outer_classname = "PerformanceListMessage";
+option csharp_namespace = "GUI_MPP.info";
+
+import "info/Performance.proto";
+
+message PerformanceList{
+  repeated Performance performances = 1;
+}

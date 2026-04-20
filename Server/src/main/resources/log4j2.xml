@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN"><!-- <Configuration status="INFO">  to see log4j2 logs-->
+    <Properties>
+        <Property name="CONSOLE_LOG_PATTERN">
+            [%style{%d{yyyy-MM-dd HH:mm:ss.SSS}}{blue}] %highlight{%p} [%-5t] %C{8}:%M:%L - %m%n
+        </Property>
+    </Properties>
+    <Appenders>
+        <Console name="Console" target="SYSTEM_OUT">
+            <PatternLayout disableAnsi="false">
+                <Pattern>${CONSOLE_LOG_PATTERN}</Pattern>
+            </PatternLayout>
+        </Console>
+    </Appenders>
+
+    <Loggers>
+        <Root level="info">
+            <AppenderRef ref="Console"/>
+        </Root>
+        <Logger name="festival" level="debug"/>
+    </Loggers>
+</Configuration>

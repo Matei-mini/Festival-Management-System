@@ -1,0 +1,66 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:GUI_MPP.ViewModels"
+        xmlns:d="clr-namespace:Avalonia.Controls;assembly=Avalonia.Controls.DataGrid"
+        x:Class="GUI_MPP.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Width="800" Height="800"
+        Title="Performances">
+
+    <StackPanel Margin="10" Spacing="10">
+        
+        <StackPanel Orientation="Horizontal" Spacing="10">
+            <TextBox Width="200"
+                     Watermark="Enter date"
+                     Text="{Binding SearchDate}" />
+
+            <Button Content="Search"
+                    Command="{Binding SearchCommand}" />
+        </StackPanel>
+        
+        <TextBlock Text="All Performances" FontWeight="Bold"/>
+
+        <d:DataGrid ItemsSource="{Binding Performances}"
+                    SelectedItem="{Binding SelectedPerformance}">
+            
+            <d:DataGrid.Columns>
+                <d:DataGridTextColumn Header="Artist" Binding="{Binding ArtistName}" />
+                <d:DataGridTextColumn Header="Date" Binding="{Binding Date}" />
+                <d:DataGridTextColumn Header="Location" Binding="{Binding Location}" />
+                <d:DataGridTextColumn Header="Available" Binding="{Binding AvailableSeats}" />
+                <d:DataGridTextColumn Header="Sold" Binding="{Binding SoldSeats}" />
+            </d:DataGrid.Columns>
+            
+        </d:DataGrid>
+        
+        <TextBlock Text="Search Results" FontWeight="Bold"/>
+
+        <d:DataGrid ItemsSource="{Binding SearchResults}">
+            <d:DataGrid.Columns>
+                <d:DataGridTextColumn Header="Artist" Binding="{Binding ArtistName}" />
+                <d:DataGridTextColumn Header="Time" Binding="{Binding Date}" />
+                <d:DataGridTextColumn Header="Location" Binding="{Binding Location}" />
+                <d:DataGridTextColumn Header="Available" Binding="{Binding AvailableSeats}" />
+                <d:DataGridTextColumn Header="Sold" Binding="{Binding SoldSeats}" />
+            </d:DataGrid.Columns>
+        </d:DataGrid>
+        
+        <TextBlock Text="Purchase Tickets" FontWeight="Black"/>
+        
+        <StackPanel Spacing="10">
+            <TextBlock Text="BuyerName"/>
+            <TextBox Text="{Binding BuyerName}"/>
+            
+            <TextBlock Text="Number of Seats"/>
+            <TextBox Text="{Binding NrSeats}"/>
+            
+            <TextBlock Text="{Binding ErrorMessage}"
+                       Foreground="Red"
+                       FontWeight="Bold"/>
+            
+            <Button Content="Add Sale"
+                    Command="{Binding SaleCommand}"/>
+        </StackPanel>
+
+    </StackPanel>
+</Window>

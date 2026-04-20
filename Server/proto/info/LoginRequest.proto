@@ -1,0 +1,10 @@
+syntax = "proto3";
+
+package festival.info;
+option java_outer_classname = "LoginMessage";
+option csharp_namespace = "GUI_MPP.info";
+
+message LoginRequest{
+  string username = 1;
+  string password = 2;
+}

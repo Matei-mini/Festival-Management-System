@@ -1,0 +1,14 @@
+syntax = "proto3";
+
+package festival.info;
+option java_outer_classname = "PerformanceMessage";
+option csharp_namespace = "GUI_MPP.info";
+
+message Performance{
+  int32 id = 1;
+  string artistName = 2;
+  string dateTime = 3;
+  string location = 4;
+  int32 availableSeats = 5;
+  int32 soldSeats = 6;
+}
