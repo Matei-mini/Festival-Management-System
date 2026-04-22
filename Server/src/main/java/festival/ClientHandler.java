@@ -1,9 +1,9 @@
 package festival;
 
-import festival.info.GenericMessageWrapper;
-import festival.info.LoginMessage;
-import festival.info.UserMessage;
+import festival.info.*;
 import festival.model.Employee;
+import festival.model.Performance;
+import festival.service.PerformanceService;
 import festival.service.UserService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -12,6 +12,8 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.Socket;
+import java.util.ArrayList;
+import java.util.List;
 
 public class ClientHandler implements Runnable{
     private final Socket socket;
@@ -19,11 +21,13 @@ public class ClientHandler implements Runnable{
     private InputStream input;
     private OutputStream output;
     private final UserService userService;
+    private final PerformanceService performanceService;
     private Employee currentEmployee;
 
-    public ClientHandler(Socket socket, UserService userService){
+    public ClientHandler(Socket socket, UserService userService, PerformanceService performanceService){
         this.socket = socket;
         this.userService = userService;
+        this.performanceService = performanceService;
     }
 
     @Override
@@ -64,6 +68,52 @@ public class ClientHandler implements Runnable{
                                 .build();
                     response.writeDelimitedTo(output);
                 }
+                else
+                    if(request.getType() == GenericMessageWrapper.MessageType.GET_ALL){
+                        List<Performance> performances = performanceService.getAllPerformances();
+                        PerformanceListMessage.PerformanceList.Builder performanceListProto = PerformanceListMessage.PerformanceList.newBuilder();
+                        for(Performance p : performances){
+                            PerformanceMessage.Performance performance = PerformanceMessage.Performance.newBuilder()
+                                    .setId(p.getId())
+                                    .setArtistName(p.getArtist().getName())
+                                    .setDateTime(p.getDate().toString())
+                                    .setLocation(p.getLocation())
+                                    .setAvailableSeats(p.getTotalSeats()-p.getSoldSeats())
+                                    .setSoldSeats(p.getSoldSeats())
+                                    .build();
+
+                            performanceListProto.addPerformances(performance);
+                        }
+                        response = GenericMessageWrapper.GenericMessage.newBuilder()
+                                .setType(GenericMessageWrapper.MessageType.GET_ALL_RESPONSE)
+                                .setPerformances(performanceListProto)
+                                .build();
+                        response.writeDelimitedTo(output);
+                    }
+                    else
+                        if(request.getType() == GenericMessageWrapper.MessageType.SEARCH){
+                            SearchMessage.SearchRequest searchRequest = request.getSearchRequest();
+                            String date = searchRequest.getDate();
+                            List<Performance> performances = performanceService.getPerformancesByDate(date);
+                            PerformanceListMessage.PerformanceList.Builder performanceListProto = PerformanceListMessage.PerformanceList.newBuilder();
+                            for(Performance p : performances){
+                                PerformanceMessage.Performance performance = PerformanceMessage.Performance.newBuilder()
+                                        .setId(p.getId())
+                                        .setArtistName(p.getArtist().getName())
+                                        .setDateTime(p.getTime().toString())
+                                        .setLocation(p.getLocation())
+                                        .setAvailableSeats(p.getTotalSeats()-p.getSoldSeats())
+                                        .setSoldSeats(p.getSoldSeats())
+                                        .build();
+
+                                performanceListProto.addPerformances(performance);
+                            }
+                            response = GenericMessageWrapper.GenericMessage.newBuilder()
+                                    .setType(GenericMessageWrapper.MessageType.SEARCH_RESPONSE)
+                                    .setPerformances(performanceListProto)
+                                    .build();
+                            response.writeDelimitedTo(output);
+                        }
             }
         }
         catch (IOException e){

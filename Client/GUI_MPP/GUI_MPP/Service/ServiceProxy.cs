@@ -6,6 +6,7 @@ using Google.Protobuf;
 using GUI_MPP.DTO;
 using GUI_MPP.info;
 using GUI_MPP.Models;
+using Performance = GUI_MPP.info.Performance;
 
 namespace GUI_MPP.Service;
 
@@ -22,7 +23,30 @@ public class FestivalServiceProxy : IFestivalService
 
     public List<PerformanceDto> GetAllPerformances()
     {
-        throw new System.NotImplementedException();
+        var genericMessage = new GenericMessage
+        {
+            Type = MessageType.GetAll
+        };
+        if (_stream == null)
+            return new List<PerformanceDto>();
+        genericMessage.WriteDelimitedTo(_stream);
+        Console.WriteLine("Sending command for all performances...");
+        var response = GenericMessage.Parser.ParseDelimitedFrom(_stream);
+        Console.WriteLine("Received response...");
+        if (response == null)
+            return new List<PerformanceDto>();
+        List<PerformanceDto> performanceDtos = new List<PerformanceDto>();
+        if (response.Type == MessageType.GetAllResponse)
+        {
+            
+            var performances = response.Performances.Performances;
+            foreach (var p in performances)
+            {
+                var dto = new PerformanceDto(p.Id, p.ArtistName, p.DateTime, p.Location, p.AvailableSeats, p.SoldSeats);
+                performanceDtos.Add(dto);
+            }
+        }
+        return performanceDtos;
     }
 
     public Employee? Login(string username, string password)
@@ -37,10 +61,12 @@ public class FestivalServiceProxy : IFestivalService
             Type = MessageType.Login,
             LoginRequest = login
         };
-        Console.WriteLine("Sending login...");
+        if (_stream == null)
+            return null;
         genericMessage.WriteDelimitedTo(_stream);
-        Console.WriteLine("Received response...");
+        Console.WriteLine("Sending login...");
         var response = GenericMessage.Parser.ParseDelimitedFrom(_stream);
+        Console.WriteLine("Received response...");
         
         if (response == null)
             return null;
@@ -61,6 +87,34 @@ public class FestivalServiceProxy : IFestivalService
 
     public List<PerformanceDto> GetPerformancesByDate(string date)
     {
-        throw new System.NotImplementedException();
+        var search = new SearchRequest
+        {
+            Date = date
+        };
+        var genericMessage = new GenericMessage
+        {
+            Type = MessageType.Search,
+            SearchRequest = search
+        };
+        if (_stream == null)
+            return new List<PerformanceDto>();
+        genericMessage.WriteDelimitedTo(_stream);
+        Console.WriteLine("Sending search...");
+        var response = GenericMessage.Parser.ParseDelimitedFrom(_stream);
+        Console.WriteLine("Received response...");
+        if (response == null)
+            return new List<PerformanceDto>();
+        List<PerformanceDto> performanceDtos = new List<PerformanceDto>();
+        if (response.Type == MessageType.SearchResponse)
+        {
+            
+            var performances = response.Performances.Performances;
+            foreach (var p in performances)
+            {
+                var dto = new PerformanceDto(p.Id, p.ArtistName, p.DateTime, p.Location, p.AvailableSeats, p.SoldSeats);
+                performanceDtos.Add(dto);
+            }
+        }
+        return performanceDtos;
     }
 }
