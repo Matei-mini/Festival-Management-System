@@ -4,6 +4,7 @@ import festival.info.*;
 import festival.model.Employee;
 import festival.model.Performance;
 import festival.service.PerformanceService;
+import festival.service.TicketService;
 import festival.service.UserService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -12,7 +13,6 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.Socket;
-import java.util.ArrayList;
 import java.util.List;
 
 public class ClientHandler implements Runnable{
@@ -22,12 +22,14 @@ public class ClientHandler implements Runnable{
     private OutputStream output;
     private final UserService userService;
     private final PerformanceService performanceService;
+    private final TicketService ticketService;
     private Employee currentEmployee;
 
-    public ClientHandler(Socket socket, UserService userService, PerformanceService performanceService){
+    public ClientHandler(Socket socket, UserService userService, PerformanceService performanceService, TicketService ticketService){
         this.socket = socket;
         this.userService = userService;
         this.performanceService = performanceService;
+        this.ticketService = ticketService;
     }
 
     @Override
@@ -114,6 +116,23 @@ public class ClientHandler implements Runnable{
                                     .build();
                             response.writeDelimitedTo(output);
                         }
+                        else
+                            if(request.getType() == GenericMessageWrapper.MessageType.PURCHASE){
+                                PurchaseMessage.PurchaseRequest purchaseRequest = request.getPurchaseRequest();
+                                int performanceId = purchaseRequest.getPerformanceId();
+                                String buyerName = purchaseRequest.getBuyerName();
+                                int seats = purchaseRequest.getSeats();
+                                boolean success = ticketService.purchase(currentEmployee, performanceId, buyerName, seats);
+                                PurchaseResponseMessage.PurchaseResponse purchaseResponse = PurchaseResponseMessage.PurchaseResponse.newBuilder()
+                                        .setSuccess(success)
+                                        .setMessage(success ? "Purchase successful" : "Not enough seats or performance not found.")
+                                        .build();
+                                response = GenericMessageWrapper.GenericMessage.newBuilder()
+                                        .setType(GenericMessageWrapper.MessageType.PURCHASE_RESPONSE)
+                                        .setPurchaseResponse(purchaseResponse)
+                                        .build();
+                                response.writeDelimitedTo(output);
+                            }
             }
         }
         catch (IOException e){

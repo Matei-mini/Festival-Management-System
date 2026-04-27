@@ -9,6 +9,7 @@ import "info/User.proto";
 import "info/PerformanceList.proto";
 import "info/SearchRequest.proto";
 import "info/PurchaseRequest.proto";
+import "info/PurchaseResponse.proto";
 
 message GenericMessage{
   MessageType type = 1;
@@ -18,6 +19,7 @@ message GenericMessage{
     PerformanceList performances = 4;
     SearchRequest searchRequest = 5;
     PurchaseRequest purchaseRequest = 6;
+    PurchaseResponse purchaseResponse = 7;
   }
 }
 

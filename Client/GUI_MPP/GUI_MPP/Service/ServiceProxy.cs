@@ -80,9 +80,36 @@ public class FestivalServiceProxy : IFestivalService
         return null;
     }
 
-    public void Purchase(int? performanceId, string BuyerId, int seats)
+    public void Purchase(int performanceId, string BuyerName, int seats)
     {
-        throw new System.NotImplementedException();
+        var purchase = new PurchaseRequest
+        {
+            PerformanceId = performanceId,
+            BuyerName = BuyerName,
+            Seats = seats
+        };
+        var genericMessage = new GenericMessage
+        {
+            Type = MessageType.Purchase,
+            PurchaseRequest = purchase
+        };
+        genericMessage.WriteDelimitedTo(_stream);
+        if (_stream == null)
+            return;
+        Console.WriteLine("Sending purchase...");
+        var response = GenericMessage.Parser.ParseDelimitedFrom(_stream);
+        Console.WriteLine("Received response...");
+        if (response == null)
+            return;
+        if (response.Type == MessageType.PurchaseResponse)
+        {
+            var result = response.PurchaseResponse;
+            if (result.Success)
+                Console.WriteLine("Success!" + result.Message);
+            else 
+                Console.WriteLine("Failed!" + result.Message);
+        }
+        
     }
 
     public List<PerformanceDto> GetPerformancesByDate(string date)

@@ -49,10 +49,8 @@ public class FestivalService : IFestivalService
             new PerformanceDto(p.Id,p.Artist.Name, p.DateTime.TimeOfDay.ToString(), p.Location, p.TotalSeats - p.SoldSeats, p.SoldSeats)).ToList();
     }
 
-    public void Purchase(int? performanceId, string BuyerName, int seats)
+    public void Purchase(int performanceId, string BuyerName, int seats)
     {
-        if (performanceId == null)
-            return;
         var performance = _performanceRepo.FindById(performanceId);
         if  (performance == null)
             return;

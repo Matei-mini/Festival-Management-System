@@ -80,8 +80,13 @@ public partial class MainWindowViewModel : ViewModelBase
             ErrorMessage="Not enough Seats";
             return;
         }
+
+        if (SelectedPerformance.Id == null)
+            return;
+
+        int id = SelectedPerformance.Id.Value;
         
-        _festivalService.Purchase(SelectedPerformance.Id, BuyerName,int.Parse(NrSeats));
+        _festivalService.Purchase(id, BuyerName,int.Parse(NrSeats));
         ErrorMessage = "Purchased successfully";
         LoadAll();
     }
