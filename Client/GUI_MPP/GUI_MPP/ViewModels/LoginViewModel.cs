@@ -10,7 +10,7 @@ using GUI_MPP.Service;
 
 public class LoginViewModel : ViewModelBase
 {
-    private readonly IFestivalService _service;
+    private readonly FestivalServiceProxy _service;
     public ICommand LoginCommand { get; }
     public Employee? CurrentUser { get; set; }
 
@@ -20,7 +20,7 @@ public class LoginViewModel : ViewModelBase
     public string Username { get; set; }
     public string Pass { get; set; }
 
-    public LoginViewModel(IFestivalService service, Window window)
+    public LoginViewModel(FestivalServiceProxy service, Window window)
     {
         _service = service;
         _window = window;

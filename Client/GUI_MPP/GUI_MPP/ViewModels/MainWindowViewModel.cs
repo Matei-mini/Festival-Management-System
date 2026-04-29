@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using GUI_MPP.DTO;
@@ -10,7 +11,7 @@ namespace GUI_MPP.ViewModels;
 
 public partial class MainWindowViewModel : ViewModelBase
 {
-    private readonly IFestivalService _festivalService;
+    private readonly FestivalServiceProxy _festivalService;
     
     [ObservableProperty]
     private string? errorMessage;
@@ -33,11 +34,19 @@ public partial class MainWindowViewModel : ViewModelBase
     [ObservableProperty]
     private List<PerformanceDto>? searchResults;
 
-    public MainWindowViewModel(IFestivalService festivalService)
+    public MainWindowViewModel(FestivalServiceProxy festivalService)
     {
         Console.WriteLine("MainWindowViewModel created");
         _festivalService = festivalService;
         LoadAll();
+        _festivalService.UpdateReceived += (list) =>
+        {
+            Dispatcher.UIThread.Post(() =>
+            {
+                Performances = list;
+            });
+        };
+        
     }
 
     private void LoadAll()

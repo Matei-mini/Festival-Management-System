@@ -6,7 +6,7 @@ namespace GUI_MPP.Views;
 
 public partial class MainWindow : Window
 {
-    public MainWindow(IFestivalService festivalService)
+    public MainWindow(FestivalServiceProxy festivalService)
     {
         InitializeComponent();
         DataContext = new MainWindowViewModel(festivalService);

@@ -6,7 +6,7 @@ namespace GUI_MPP.Views;
 
 public partial class LoginWindow : Window
 {
-    public LoginWindow(IFestivalService service)
+    public LoginWindow(FestivalServiceProxy service)
     {
         InitializeComponent();
         DataContext = new LoginViewModel(service, this);

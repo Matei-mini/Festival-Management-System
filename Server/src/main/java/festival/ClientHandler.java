@@ -14,6 +14,7 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.Socket;
 import java.util.List;
+import java.util.Map;
 
 public class ClientHandler implements Runnable{
     private final Socket socket;
@@ -24,12 +25,14 @@ public class ClientHandler implements Runnable{
     private final PerformanceService performanceService;
     private final TicketService ticketService;
     private Employee currentEmployee;
+    private Map<Long, ClientHandler> threadMap;
 
-    public ClientHandler(Socket socket, UserService userService, PerformanceService performanceService, TicketService ticketService){
+    public ClientHandler(Socket socket, UserService userService, PerformanceService performanceService, TicketService ticketService, Map<Long, ClientHandler> threadMap){
         this.socket = socket;
         this.userService = userService;
         this.performanceService = performanceService;
         this.ticketService = ticketService;
+        this.threadMap = threadMap;
     }
 
     @Override
@@ -123,6 +126,12 @@ public class ClientHandler implements Runnable{
                                 String buyerName = purchaseRequest.getBuyerName();
                                 int seats = purchaseRequest.getSeats();
                                 boolean success = ticketService.purchase(currentEmployee, performanceId, buyerName, seats);
+                                if(success){
+                                    List<Performance> performances = performanceService.getAllPerformances();
+                                    logger.info("Sent notification to all clients.");
+                                    for (ClientHandler clientHandler : threadMap.values())
+                                        clientHandler.sendUpdate(performances);
+                                }
                                 PurchaseResponseMessage.PurchaseResponse purchaseResponse = PurchaseResponseMessage.PurchaseResponse.newBuilder()
                                         .setSuccess(success)
                                         .setMessage(success ? "Purchase successful" : "Not enough seats or performance not found.")
@@ -137,7 +146,34 @@ public class ClientHandler implements Runnable{
         }
         catch (IOException e){
             logger.error("Error encountered when reading/writing message!", e);
+            threadMap.values().remove(this);
+            try{
+                socket.close();
+            }catch (IOException ex){
+                logger.error("Error closing socket", ex);
+            }
         }
 
+    }
+
+    public void sendUpdate(List<Performance> performances) throws IOException {
+        PerformanceListMessage.PerformanceList.Builder performanceListProto = PerformanceListMessage.PerformanceList.newBuilder();
+        for(Performance p : performances){
+            PerformanceMessage.Performance performance = PerformanceMessage.Performance.newBuilder()
+                    .setId(p.getId())
+                    .setArtistName(p.getArtist().getName())
+                    .setDateTime(p.getDate().toString())
+                    .setLocation(p.getLocation())
+                    .setAvailableSeats(p.getTotalSeats()-p.getSoldSeats())
+                    .setSoldSeats(p.getSoldSeats())
+                    .build();
+
+            performanceListProto.addPerformances(performance);
+        }
+        GenericMessageWrapper.GenericMessage response = GenericMessageWrapper.GenericMessage.newBuilder()
+                .setType(GenericMessageWrapper.MessageType.GET_ALL_RESPONSE)
+                .setPerformances(performanceListProto)
+                .build();
+        response.writeDelimitedTo(output);
     }
 }
