@@ -25,5 +25,6 @@ public class PerformanceService {
         logger.info("GetPerformancesByDate started.");
         LocalDate localDate = LocalDate.parse(date);
         return performanceRepo.findByDate(localDate);
+
     }
 }

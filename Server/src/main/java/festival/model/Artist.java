@@ -1,10 +1,21 @@
 package festival.model;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = "Artist")
 public class Artist extends BaseEntity<Integer>{
+    @Column(name = "name")
     private String name;
 
+    public Artist(){
+        super(null);
+    }
+
     public Artist( String name){
-        super(0);
+        super(null);
         this.name = name;
     }
 
