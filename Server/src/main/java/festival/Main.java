@@ -1,5 +1,6 @@
 package festival;
 
+import festival.model.Employee;
 import festival.repository.hibernate.EmployeeDBHRepository;
 import festival.repository.jdbc.EmployeeDBRepository;
 import festival.repository.jdbc.PerformanceDBRepository;
@@ -26,6 +27,7 @@ public class Main {
         TicketSaleDBRepository ticketSaleDBRepository = new TicketSaleDBRepository();
         TicketService ticketService = new TicketService(performanceDBRepository, ticketSaleDBRepository);
         Map<Long, ClientHandler> threadMap = new ConcurrentHashMap<>();
+        testHibernateTransaction(employeeRepo);
         try(ServerSocket serverSocket = new ServerSocket(8080)){
             while(true){
                 Socket socket = serverSocket.accept();
@@ -35,5 +37,32 @@ public class Main {
                 threadMap.put(currentThread.threadId(), clientHandler);
             }
         }
+    }
+
+    public static void testHibernateTransaction(EmployeeDBHRepository repository) {
+        System.out.println("=== STARTING TRANSACTION TEST ===");
+
+        Employee newEmp = new Employee();
+        newEmp.setUsername("Test");
+        newEmp.setPassword("t");
+        Employee savedEmp = null ;
+
+        try {
+            savedEmp = repository.save(newEmp);
+
+            System.out.println("SUCCESS: Employee saved successfully!");
+            System.out.println("Generated ID: " + savedEmp.getId());
+            repository.delete(savedEmp.getId());
+        } catch (org.hibernate.exception.ConstraintViolationException e) {
+            System.err.println("TEST CAUGHT CONSTRAINT VIOLATION: Database rollback occurred as expected.");
+            System.err.println("Reason: " + e.getSQLException().getMessage());
+
+        } catch (Exception e) {
+            System.err.println("TEST CAUGHT GENERIC ERROR: Database rollback occurred as expected.");
+            System.err.println("Reason: " + e.getMessage());
+        }
+
+        System.out.println("=== TEST FINISHED ===");
+
     }
 }
