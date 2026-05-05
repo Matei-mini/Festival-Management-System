@@ -29,6 +29,7 @@ public class ArtistDBHRepository implements ArtistIRepository {
             List<Artist> resultList = session.createQuery(criteriaQuery.select(root)).getResultList();
             if (resultList != null)
                 artistList.addAll(resultList);
+            transaction.commit();
         }catch(Exception e){
             logger.error("Error while trying to get all artists.");
         }

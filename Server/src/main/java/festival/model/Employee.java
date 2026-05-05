@@ -15,11 +15,11 @@ public class Employee extends BaseEntity<Integer> {
     private String password;
 
     public Employee(){
-        super(0);
+        super(null);
     }
 
     public Employee(String username, String password){
-        super(0);
+        super(null);
         this.username = username;
         this.password = password;
     }

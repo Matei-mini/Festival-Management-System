@@ -1,5 +1,6 @@
 package festival;
 
+import festival.repository.hibernate.EmployeeDBHRepository;
 import festival.repository.jdbc.EmployeeDBRepository;
 import festival.repository.jdbc.PerformanceDBRepository;
 import festival.repository.jdbc.TicketSaleDBRepository;
@@ -18,7 +19,7 @@ import java.util.concurrent.ConcurrentHashMap;
 public class Main {
 
     static void main(String[] args) throws IOException {
-        EmployeeDBRepository employeeRepo = new EmployeeDBRepository();
+        EmployeeDBHRepository employeeRepo = new EmployeeDBHRepository();
         UserService userService = new UserService(employeeRepo);
         PerformanceDBRepository performanceDBRepository = new PerformanceDBRepository();
         PerformanceService performanceService = new PerformanceService(performanceDBRepository);
