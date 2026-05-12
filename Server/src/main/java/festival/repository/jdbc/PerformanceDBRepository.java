@@ -6,6 +6,7 @@ import festival.repository.PerformanceIRepository;
 import festival.utils.JDBCUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.springframework.stereotype.Repository;
 
 import java.sql.*;
 import java.time.LocalDate;
@@ -13,7 +14,7 @@ import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
 
-
+@Repository
 public class PerformanceDBRepository implements PerformanceIRepository  {
     private static final Logger logger = LogManager.getLogger(PerformanceDBRepository.class);
     private final JDBCUtils jdbcUtils;

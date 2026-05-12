@@ -5,7 +5,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 
 @Entity
-@Table(name = "Artist")
+@Table(name = "Artist",schema = "dbo")
 public class Artist extends BaseEntity<Integer>{
     @Column(name = "name")
     private String name;

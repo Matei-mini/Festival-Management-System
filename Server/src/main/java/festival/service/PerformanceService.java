@@ -4,10 +4,12 @@ import festival.model.Performance;
 import festival.repository.jdbc.PerformanceDBRepository;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
 import java.util.List;
 
+@Service
 public class PerformanceService {
     private final PerformanceDBRepository performanceRepo;
     private final static Logger logger = LogManager.getLogger(PerformanceService.class);
@@ -25,6 +27,11 @@ public class PerformanceService {
         logger.info("GetPerformancesByDate started.");
         LocalDate localDate = LocalDate.parse(date);
         return performanceRepo.findByDate(localDate);
-
     }
+
+    public Performance getPerformanceById(Integer id){
+        logger.info("getPerformanceById started.");
+        return performanceRepo.findById(id);
+    }
+
 }

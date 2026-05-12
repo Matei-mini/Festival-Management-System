@@ -1,6 +1,5 @@
 package festival.model;
 
-import festival.info.GenericMessageWrapper;
 import jakarta.persistence.*;
 
 @MappedSuperclass
