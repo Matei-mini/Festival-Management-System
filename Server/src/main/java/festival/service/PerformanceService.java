@@ -34,4 +34,15 @@ public class PerformanceService {
         return performanceRepo.findById(id);
     }
 
+    public Performance save(Performance performance){
+        return performanceRepo.save(performance);
+    }
+
+    public Performance update(Performance performance){
+        return performanceRepo.update(performance);
+    }
+
+    public void delete(Integer performanceId){
+        performanceRepo.delete(performanceId);
+    }
 }

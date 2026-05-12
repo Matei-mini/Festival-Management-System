@@ -24,5 +24,20 @@ public class PerformanceController {
         return performanceService.getPerformanceById(performanceId);
     }
 
-    @PostMapping
+    @PostMapping("")
+    public Performance addPerformance(@RequestBody Performance performance){
+        return performanceService.save(performance);
+    }
+
+    @PutMapping("/{performanceId}")
+    public Performance updatePerformance(@PathVariable Integer performanceId,@RequestBody Performance performance){
+        performance.setId(performanceId);
+        return performanceService.update(performance);
+    }
+
+    @DeleteMapping("/{performanceId}")
+    public void deletePerformance(@PathVariable Integer performanceId){
+        performanceService.delete(performanceId);
+    }
+
 }
