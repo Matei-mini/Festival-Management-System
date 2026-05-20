@@ -19,6 +19,9 @@ dependencies {
     implementation("org.apache.logging.log4j:log4j-api:2.25.3")
     implementation("org.apache.logging.log4j:log4j-core:2.25.3")
     implementation("com.google.protobuf:protobuf-java:4.34.1")
+
+    implementation ("org.springframework.boot:spring-boot-starter-websocket")
+
     //implementation("org.hibernate.orm:hibernate-core:7.3.1.Final")
 
     implementation("org.springframework.boot:spring-boot-starter-data-jpa")

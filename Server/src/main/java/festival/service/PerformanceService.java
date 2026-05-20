@@ -2,6 +2,7 @@ package festival.service;
 
 import festival.model.Performance;
 import festival.repository.jdbc.PerformanceDBRepository;
+import festival.webSocket.MyWebSocketHandler;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.stereotype.Service;
@@ -11,11 +12,13 @@ import java.util.List;
 
 @Service
 public class PerformanceService {
+    private final MyWebSocketHandler handler;
     private final PerformanceDBRepository performanceRepo;
     private final static Logger logger = LogManager.getLogger(PerformanceService.class);
 
-    public PerformanceService(PerformanceDBRepository performanceDBRepository){
+    public PerformanceService(PerformanceDBRepository performanceDBRepository, MyWebSocketHandler handler){
         this.performanceRepo = performanceDBRepository;
+        this.handler = handler;
     }
 
     public List<Performance> getAllPerformances(){
@@ -35,14 +38,20 @@ public class PerformanceService {
     }
 
     public Performance save(Performance performance){
-        return performanceRepo.save(performance);
+
+        Performance entity = performanceRepo.save(performance);
+        handler.notifyClients();
+        return entity;
     }
 
     public Performance update(Performance performance){
-        return performanceRepo.update(performance);
+        Performance entity = performanceRepo.update(performance);
+        handler.notifyClients();
+        return entity;
     }
 
     public void delete(Integer performanceId){
         performanceRepo.delete(performanceId);
+        handler.notifyClients();
     }
 }
