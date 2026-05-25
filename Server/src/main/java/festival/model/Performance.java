@@ -11,8 +11,12 @@ public class Performance extends BaseEntity<Integer>{
     private int totalSeats;
     private int soldSeats;
 
+    public Performance(){
+        super(null);
+    }
+
     public Performance( int soldSeats, int totalSeats, String location, LocalTime time, LocalDate date, Artist artist) {
-        super(0);
+        super(null);
         this.soldSeats = soldSeats;
         this.totalSeats = totalSeats;
         this.location = location;

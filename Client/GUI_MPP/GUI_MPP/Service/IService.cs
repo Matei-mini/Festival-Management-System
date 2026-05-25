@@ -10,5 +10,5 @@ public interface IFestivalService
      Employee? Login(string username, string password);
      List<PerformanceDto> GetAllPerformances();
      List<PerformanceDto> GetPerformancesByDate(string date);
-     void Purchase(int? performanceId, string BuyerId, int seats);
+     void Purchase(int performanceId, string BuyerId, int seats);
 }

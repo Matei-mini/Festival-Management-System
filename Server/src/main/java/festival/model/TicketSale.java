@@ -7,7 +7,7 @@ public class TicketSale extends BaseEntity<Integer>{
     private int seats;
 
     public TicketSale(Employee employee, Performance performance, String buyer, int seats) {
-        super(0);
+        super(null);
         this.employee = employee;
         this.performance = performance;
         this.buyer = buyer;

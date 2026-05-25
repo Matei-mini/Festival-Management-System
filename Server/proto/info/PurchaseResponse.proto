@@ -1,0 +1,10 @@
+syntax = "proto3";
+
+package festival.info;
+option java_outer_classname = "PurchaseResponseMessage";
+option csharp_namespace = "GUI_MPP.info";
+
+message PurchaseResponse{
+  bool success = 1;
+  string message = 2;
+}

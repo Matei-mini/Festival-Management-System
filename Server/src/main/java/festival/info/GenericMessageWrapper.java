@@ -287,6 +287,21 @@ public final class GenericMessageWrapper extends com.google.protobuf.GeneratedFi
      */
     festival.info.PurchaseMessage.PurchaseRequestOrBuilder getPurchaseRequestOrBuilder();
 
+    /**
+     * <code>.festival.info.PurchaseResponse purchaseResponse = 7;</code>
+     * @return Whether the purchaseResponse field is set.
+     */
+    boolean hasPurchaseResponse();
+    /**
+     * <code>.festival.info.PurchaseResponse purchaseResponse = 7;</code>
+     * @return The purchaseResponse.
+     */
+    festival.info.PurchaseResponseMessage.PurchaseResponse getPurchaseResponse();
+    /**
+     * <code>.festival.info.PurchaseResponse purchaseResponse = 7;</code>
+     */
+    festival.info.PurchaseResponseMessage.PurchaseResponseOrBuilder getPurchaseResponseOrBuilder();
+
     festival.info.GenericMessageWrapper.GenericMessage.PayloadCase getPayloadCase();
   }
   /**
@@ -343,6 +358,7 @@ public final class GenericMessageWrapper extends com.google.protobuf.GeneratedFi
       PERFORMANCES(4),
       SEARCHREQUEST(5),
       PURCHASEREQUEST(6),
+      PURCHASERESPONSE(7),
       PAYLOAD_NOT_SET(0);
       private final int value;
       private PayloadCase(int value) {
@@ -365,6 +381,7 @@ public final class GenericMessageWrapper extends com.google.protobuf.GeneratedFi
           case 4: return PERFORMANCES;
           case 5: return SEARCHREQUEST;
           case 6: return PURCHASEREQUEST;
+          case 7: return PURCHASERESPONSE;
           case 0: return PAYLOAD_NOT_SET;
           default: return null;
         }
@@ -553,6 +570,37 @@ public final class GenericMessageWrapper extends com.google.protobuf.GeneratedFi
       return festival.info.PurchaseMessage.PurchaseRequest.getDefaultInstance();
     }
 
+    public static final int PURCHASERESPONSE_FIELD_NUMBER = 7;
+    /**
+     * <code>.festival.info.PurchaseResponse purchaseResponse = 7;</code>
+     * @return Whether the purchaseResponse field is set.
+     */
+    @java.lang.Override
+    public boolean hasPurchaseResponse() {
+      return payloadCase_ == 7;
+    }
+    /**
+     * <code>.festival.info.PurchaseResponse purchaseResponse = 7;</code>
+     * @return The purchaseResponse.
+     */
+    @java.lang.Override
+    public festival.info.PurchaseResponseMessage.PurchaseResponse getPurchaseResponse() {
+      if (payloadCase_ == 7) {
+         return (festival.info.PurchaseResponseMessage.PurchaseResponse) payload_;
+      }
+      return festival.info.PurchaseResponseMessage.PurchaseResponse.getDefaultInstance();
+    }
+    /**
+     * <code>.festival.info.PurchaseResponse purchaseResponse = 7;</code>
+     */
+    @java.lang.Override
+    public festival.info.PurchaseResponseMessage.PurchaseResponseOrBuilder getPurchaseResponseOrBuilder() {
+      if (payloadCase_ == 7) {
+         return (festival.info.PurchaseResponseMessage.PurchaseResponse) payload_;
+      }
+      return festival.info.PurchaseResponseMessage.PurchaseResponse.getDefaultInstance();
+    }
+
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -584,6 +632,9 @@ public final class GenericMessageWrapper extends com.google.protobuf.GeneratedFi
       }
       if (payloadCase_ == 6) {
         output.writeMessage(6, (festival.info.PurchaseMessage.PurchaseRequest) payload_);
+      }
+      if (payloadCase_ == 7) {
+        output.writeMessage(7, (festival.info.PurchaseResponseMessage.PurchaseResponse) payload_);
       }
       getUnknownFields().writeTo(output);
     }
@@ -617,6 +668,10 @@ public final class GenericMessageWrapper extends com.google.protobuf.GeneratedFi
       if (payloadCase_ == 6) {
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(6, (festival.info.PurchaseMessage.PurchaseRequest) payload_);
+      }
+      if (payloadCase_ == 7) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(7, (festival.info.PurchaseResponseMessage.PurchaseResponse) payload_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
@@ -656,6 +711,10 @@ public final class GenericMessageWrapper extends com.google.protobuf.GeneratedFi
           if (!getPurchaseRequest()
               .equals(other.getPurchaseRequest())) return false;
           break;
+        case 7:
+          if (!getPurchaseResponse()
+              .equals(other.getPurchaseResponse())) return false;
+          break;
         case 0:
         default:
       }
@@ -692,6 +751,10 @@ public final class GenericMessageWrapper extends com.google.protobuf.GeneratedFi
         case 6:
           hash = (37 * hash) + PURCHASEREQUEST_FIELD_NUMBER;
           hash = (53 * hash) + getPurchaseRequest().hashCode();
+          break;
+        case 7:
+          hash = (37 * hash) + PURCHASERESPONSE_FIELD_NUMBER;
+          hash = (53 * hash) + getPurchaseResponse().hashCode();
           break;
         case 0:
         default:
@@ -843,6 +906,9 @@ public final class GenericMessageWrapper extends com.google.protobuf.GeneratedFi
         if (purchaseRequestBuilder_ != null) {
           purchaseRequestBuilder_.clear();
         }
+        if (purchaseResponseBuilder_ != null) {
+          purchaseResponseBuilder_.clear();
+        }
         payloadCase_ = 0;
         payload_ = null;
         return this;
@@ -907,6 +973,10 @@ public final class GenericMessageWrapper extends com.google.protobuf.GeneratedFi
             purchaseRequestBuilder_ != null) {
           result.payload_ = purchaseRequestBuilder_.build();
         }
+        if (payloadCase_ == 7 &&
+            purchaseResponseBuilder_ != null) {
+          result.payload_ = purchaseResponseBuilder_.build();
+        }
       }
 
       @java.lang.Override
@@ -943,6 +1013,10 @@ public final class GenericMessageWrapper extends com.google.protobuf.GeneratedFi
           }
           case PURCHASEREQUEST: {
             mergePurchaseRequest(other.getPurchaseRequest());
+            break;
+          }
+          case PURCHASERESPONSE: {
+            mergePurchaseResponse(other.getPurchaseResponse());
             break;
           }
           case PAYLOAD_NOT_SET: {
@@ -1015,6 +1089,13 @@ public final class GenericMessageWrapper extends com.google.protobuf.GeneratedFi
                 payloadCase_ = 6;
                 break;
               } // case 50
+              case 58: {
+                input.readMessage(
+                    internalGetPurchaseResponseFieldBuilder().getBuilder(),
+                    extensionRegistry);
+                payloadCase_ = 7;
+                break;
+              } // case 58
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -1809,6 +1890,148 @@ public final class GenericMessageWrapper extends com.google.protobuf.GeneratedFi
         return purchaseRequestBuilder_;
       }
 
+      private com.google.protobuf.SingleFieldBuilder<
+          festival.info.PurchaseResponseMessage.PurchaseResponse, festival.info.PurchaseResponseMessage.PurchaseResponse.Builder, festival.info.PurchaseResponseMessage.PurchaseResponseOrBuilder> purchaseResponseBuilder_;
+      /**
+       * <code>.festival.info.PurchaseResponse purchaseResponse = 7;</code>
+       * @return Whether the purchaseResponse field is set.
+       */
+      @java.lang.Override
+      public boolean hasPurchaseResponse() {
+        return payloadCase_ == 7;
+      }
+      /**
+       * <code>.festival.info.PurchaseResponse purchaseResponse = 7;</code>
+       * @return The purchaseResponse.
+       */
+      @java.lang.Override
+      public festival.info.PurchaseResponseMessage.PurchaseResponse getPurchaseResponse() {
+        if (purchaseResponseBuilder_ == null) {
+          if (payloadCase_ == 7) {
+            return (festival.info.PurchaseResponseMessage.PurchaseResponse) payload_;
+          }
+          return festival.info.PurchaseResponseMessage.PurchaseResponse.getDefaultInstance();
+        } else {
+          if (payloadCase_ == 7) {
+            return purchaseResponseBuilder_.getMessage();
+          }
+          return festival.info.PurchaseResponseMessage.PurchaseResponse.getDefaultInstance();
+        }
+      }
+      /**
+       * <code>.festival.info.PurchaseResponse purchaseResponse = 7;</code>
+       */
+      public Builder setPurchaseResponse(festival.info.PurchaseResponseMessage.PurchaseResponse value) {
+        if (purchaseResponseBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          payload_ = value;
+          onChanged();
+        } else {
+          purchaseResponseBuilder_.setMessage(value);
+        }
+        payloadCase_ = 7;
+        return this;
+      }
+      /**
+       * <code>.festival.info.PurchaseResponse purchaseResponse = 7;</code>
+       */
+      public Builder setPurchaseResponse(
+          festival.info.PurchaseResponseMessage.PurchaseResponse.Builder builderForValue) {
+        if (purchaseResponseBuilder_ == null) {
+          payload_ = builderForValue.build();
+          onChanged();
+        } else {
+          purchaseResponseBuilder_.setMessage(builderForValue.build());
+        }
+        payloadCase_ = 7;
+        return this;
+      }
+      /**
+       * <code>.festival.info.PurchaseResponse purchaseResponse = 7;</code>
+       */
+      public Builder mergePurchaseResponse(festival.info.PurchaseResponseMessage.PurchaseResponse value) {
+        if (purchaseResponseBuilder_ == null) {
+          if (payloadCase_ == 7 &&
+              payload_ != festival.info.PurchaseResponseMessage.PurchaseResponse.getDefaultInstance()) {
+            payload_ = festival.info.PurchaseResponseMessage.PurchaseResponse.newBuilder((festival.info.PurchaseResponseMessage.PurchaseResponse) payload_)
+                .mergeFrom(value).buildPartial();
+          } else {
+            payload_ = value;
+          }
+          onChanged();
+        } else {
+          if (payloadCase_ == 7) {
+            purchaseResponseBuilder_.mergeFrom(value);
+          } else {
+            purchaseResponseBuilder_.setMessage(value);
+          }
+        }
+        payloadCase_ = 7;
+        return this;
+      }
+      /**
+       * <code>.festival.info.PurchaseResponse purchaseResponse = 7;</code>
+       */
+      public Builder clearPurchaseResponse() {
+        if (purchaseResponseBuilder_ == null) {
+          if (payloadCase_ == 7) {
+            payloadCase_ = 0;
+            payload_ = null;
+            onChanged();
+          }
+        } else {
+          if (payloadCase_ == 7) {
+            payloadCase_ = 0;
+            payload_ = null;
+          }
+          purchaseResponseBuilder_.clear();
+        }
+        return this;
+      }
+      /**
+       * <code>.festival.info.PurchaseResponse purchaseResponse = 7;</code>
+       */
+      public festival.info.PurchaseResponseMessage.PurchaseResponse.Builder getPurchaseResponseBuilder() {
+        return internalGetPurchaseResponseFieldBuilder().getBuilder();
+      }
+      /**
+       * <code>.festival.info.PurchaseResponse purchaseResponse = 7;</code>
+       */
+      @java.lang.Override
+      public festival.info.PurchaseResponseMessage.PurchaseResponseOrBuilder getPurchaseResponseOrBuilder() {
+        if ((payloadCase_ == 7) && (purchaseResponseBuilder_ != null)) {
+          return purchaseResponseBuilder_.getMessageOrBuilder();
+        } else {
+          if (payloadCase_ == 7) {
+            return (festival.info.PurchaseResponseMessage.PurchaseResponse) payload_;
+          }
+          return festival.info.PurchaseResponseMessage.PurchaseResponse.getDefaultInstance();
+        }
+      }
+      /**
+       * <code>.festival.info.PurchaseResponse purchaseResponse = 7;</code>
+       */
+      private com.google.protobuf.SingleFieldBuilder<
+          festival.info.PurchaseResponseMessage.PurchaseResponse, festival.info.PurchaseResponseMessage.PurchaseResponse.Builder, festival.info.PurchaseResponseMessage.PurchaseResponseOrBuilder> 
+          internalGetPurchaseResponseFieldBuilder() {
+        if (purchaseResponseBuilder_ == null) {
+          if (!(payloadCase_ == 7)) {
+            payload_ = festival.info.PurchaseResponseMessage.PurchaseResponse.getDefaultInstance();
+          }
+          purchaseResponseBuilder_ = new com.google.protobuf.SingleFieldBuilder<
+              festival.info.PurchaseResponseMessage.PurchaseResponse, festival.info.PurchaseResponseMessage.PurchaseResponse.Builder, festival.info.PurchaseResponseMessage.PurchaseResponseOrBuilder>(
+                  (festival.info.PurchaseResponseMessage.PurchaseResponse) payload_,
+                  getParentForChildren(),
+                  isClean());
+          payload_ = null;
+        }
+        payloadCase_ = 7;
+        onChanged();
+        return purchaseResponseBuilder_;
+      }
+
       // @@protoc_insertion_point(builder_scope:festival.info.GenericMessage)
     }
 
@@ -1878,20 +2101,22 @@ public final class GenericMessageWrapper extends com.google.protobuf.GeneratedFi
       "o\032\027info/LoginRequest.proto\032\017info/User.pr" +
       "oto\032\032info/PerformanceList.proto\032\030info/Se" +
       "archRequest.proto\032\032info/PurchaseRequest." +
-      "proto\"\311\002\n\016GenericMessage\022(\n\004type\030\001 \001(\0162\032" +
-      ".festival.info.MessageType\0223\n\014loginReque" +
-      "st\030\002 \001(\0132\033.festival.info.LoginRequestH\000\022" +
-      "#\n\004user\030\003 \001(\0132\023.festival.info.UserH\000\0226\n\014" +
-      "performances\030\004 \001(\0132\036.festival.info.Perfo" +
-      "rmanceListH\000\0225\n\rsearchRequest\030\005 \001(\0132\034.fe" +
-      "stival.info.SearchRequestH\000\0229\n\017purchaseR" +
-      "equest\030\006 \001(\0132\036.festival.info.PurchaseReq" +
-      "uestH\000B\t\n\007payload*\225\001\n\013MessageType\022\t\n\005LOG" +
-      "IN\020\000\022\022\n\016LOGIN_RESPONSE\020\001\022\013\n\007GET_ALL\020\002\022\024\n" +
-      "\020GET_ALL_RESPONSE\020\003\022\n\n\006SEARCH\020\004\022\023\n\017SEARC" +
-      "H_RESPONSE\020\005\022\014\n\010PURCHASE\020\006\022\025\n\021PURCHASE_R" +
-      "ESPONSE\020\007B&B\025GenericMessageWrapper\252\002\014GUI" +
-      "_MPP.infob\006proto3"
+      "proto\032\033info/PurchaseResponse.proto\"\206\003\n\016G" +
+      "enericMessage\022(\n\004type\030\001 \001(\0162\032.festival.i" +
+      "nfo.MessageType\0223\n\014loginRequest\030\002 \001(\0132\033." +
+      "festival.info.LoginRequestH\000\022#\n\004user\030\003 \001" +
+      "(\0132\023.festival.info.UserH\000\0226\n\014performance" +
+      "s\030\004 \001(\0132\036.festival.info.PerformanceListH" +
+      "\000\0225\n\rsearchRequest\030\005 \001(\0132\034.festival.info" +
+      ".SearchRequestH\000\0229\n\017purchaseRequest\030\006 \001(" +
+      "\0132\036.festival.info.PurchaseRequestH\000\022;\n\020p" +
+      "urchaseResponse\030\007 \001(\0132\037.festival.info.Pu" +
+      "rchaseResponseH\000B\t\n\007payload*\225\001\n\013MessageT" +
+      "ype\022\t\n\005LOGIN\020\000\022\022\n\016LOGIN_RESPONSE\020\001\022\013\n\007GE" +
+      "T_ALL\020\002\022\024\n\020GET_ALL_RESPONSE\020\003\022\n\n\006SEARCH\020" +
+      "\004\022\023\n\017SEARCH_RESPONSE\020\005\022\014\n\010PURCHASE\020\006\022\025\n\021" +
+      "PURCHASE_RESPONSE\020\007B&B\025GenericMessageWra" +
+      "pper\252\002\014GUI_MPP.infob\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -1901,19 +2126,21 @@ public final class GenericMessageWrapper extends com.google.protobuf.GeneratedFi
           festival.info.PerformanceListMessage.getDescriptor(),
           festival.info.SearchMessage.getDescriptor(),
           festival.info.PurchaseMessage.getDescriptor(),
+          festival.info.PurchaseResponseMessage.getDescriptor(),
         });
     internal_static_festival_info_GenericMessage_descriptor =
       getDescriptor().getMessageType(0);
     internal_static_festival_info_GenericMessage_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_festival_info_GenericMessage_descriptor,
-        new java.lang.String[] { "Type", "LoginRequest", "User", "Performances", "SearchRequest", "PurchaseRequest", "Payload", });
+        new java.lang.String[] { "Type", "LoginRequest", "User", "Performances", "SearchRequest", "PurchaseRequest", "PurchaseResponse", "Payload", });
     descriptor.resolveAllFeaturesImmutable();
     festival.info.LoginMessage.getDescriptor();
     festival.info.UserMessage.getDescriptor();
     festival.info.PerformanceListMessage.getDescriptor();
     festival.info.SearchMessage.getDescriptor();
     festival.info.PurchaseMessage.getDescriptor();
+    festival.info.PurchaseResponseMessage.getDescriptor();
   }
 
   // @@protoc_insertion_point(outer_class_scope)

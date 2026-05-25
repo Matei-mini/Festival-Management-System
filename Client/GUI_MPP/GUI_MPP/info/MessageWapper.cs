@@ -27,23 +27,25 @@ namespace GUI_MPP.info {
             "ChhpbmZvL01lc3NhZ2VXYXBwZXIucHJvdG8SDWZlc3RpdmFsLmluZm8aF2lu",
             "Zm8vTG9naW5SZXF1ZXN0LnByb3RvGg9pbmZvL1VzZXIucHJvdG8aGmluZm8v",
             "UGVyZm9ybWFuY2VMaXN0LnByb3RvGhhpbmZvL1NlYXJjaFJlcXVlc3QucHJv",
-            "dG8aGmluZm8vUHVyY2hhc2VSZXF1ZXN0LnByb3RvIskCCg5HZW5lcmljTWVz",
-            "c2FnZRIoCgR0eXBlGAEgASgOMhouZmVzdGl2YWwuaW5mby5NZXNzYWdlVHlw",
-            "ZRIzCgxsb2dpblJlcXVlc3QYAiABKAsyGy5mZXN0aXZhbC5pbmZvLkxvZ2lu",
-            "UmVxdWVzdEgAEiMKBHVzZXIYAyABKAsyEy5mZXN0aXZhbC5pbmZvLlVzZXJI",
-            "ABI2CgxwZXJmb3JtYW5jZXMYBCABKAsyHi5mZXN0aXZhbC5pbmZvLlBlcmZv",
-            "cm1hbmNlTGlzdEgAEjUKDXNlYXJjaFJlcXVlc3QYBSABKAsyHC5mZXN0aXZh",
-            "bC5pbmZvLlNlYXJjaFJlcXVlc3RIABI5Cg9wdXJjaGFzZVJlcXVlc3QYBiAB",
-            "KAsyHi5mZXN0aXZhbC5pbmZvLlB1cmNoYXNlUmVxdWVzdEgAQgkKB3BheWxv",
+            "dG8aGmluZm8vUHVyY2hhc2VSZXF1ZXN0LnByb3RvGhtpbmZvL1B1cmNoYXNl",
+            "UmVzcG9uc2UucHJvdG8ihgMKDkdlbmVyaWNNZXNzYWdlEigKBHR5cGUYASAB",
+            "KA4yGi5mZXN0aXZhbC5pbmZvLk1lc3NhZ2VUeXBlEjMKDGxvZ2luUmVxdWVz",
+            "dBgCIAEoCzIbLmZlc3RpdmFsLmluZm8uTG9naW5SZXF1ZXN0SAASIwoEdXNl",
+            "chgDIAEoCzITLmZlc3RpdmFsLmluZm8uVXNlckgAEjYKDHBlcmZvcm1hbmNl",
+            "cxgEIAEoCzIeLmZlc3RpdmFsLmluZm8uUGVyZm9ybWFuY2VMaXN0SAASNQoN",
+            "c2VhcmNoUmVxdWVzdBgFIAEoCzIcLmZlc3RpdmFsLmluZm8uU2VhcmNoUmVx",
+            "dWVzdEgAEjkKD3B1cmNoYXNlUmVxdWVzdBgGIAEoCzIeLmZlc3RpdmFsLmlu",
+            "Zm8uUHVyY2hhc2VSZXF1ZXN0SAASOwoQcHVyY2hhc2VSZXNwb25zZRgHIAEo",
+            "CzIfLmZlc3RpdmFsLmluZm8uUHVyY2hhc2VSZXNwb25zZUgAQgkKB3BheWxv",
             "YWQqlQEKC01lc3NhZ2VUeXBlEgkKBUxPR0lOEAASEgoOTE9HSU5fUkVTUE9O",
             "U0UQARILCgdHRVRfQUxMEAISFAoQR0VUX0FMTF9SRVNQT05TRRADEgoKBlNF",
             "QVJDSBAEEhMKD1NFQVJDSF9SRVNQT05TRRAFEgwKCFBVUkNIQVNFEAYSFQoR",
             "UFVSQ0hBU0VfUkVTUE9OU0UQB0ImQhVHZW5lcmljTWVzc2FnZVdyYXBwZXKq",
             "AgxHVUlfTVBQLmluZm9iBnByb3RvMw=="));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
-          new pbr::FileDescriptor[] { global::GUI_MPP.info.LoginRequestReflection.Descriptor, global::GUI_MPP.info.UserReflection.Descriptor, global::GUI_MPP.info.PerformanceListReflection.Descriptor, global::GUI_MPP.info.SearchRequestReflection.Descriptor, global::GUI_MPP.info.PurchaseRequestReflection.Descriptor, },
+          new pbr::FileDescriptor[] { global::GUI_MPP.info.LoginRequestReflection.Descriptor, global::GUI_MPP.info.UserReflection.Descriptor, global::GUI_MPP.info.PerformanceListReflection.Descriptor, global::GUI_MPP.info.SearchRequestReflection.Descriptor, global::GUI_MPP.info.PurchaseRequestReflection.Descriptor, global::GUI_MPP.info.PurchaseResponseReflection.Descriptor, },
           new pbr::GeneratedClrTypeInfo(new[] {typeof(global::GUI_MPP.info.MessageType), }, null, new pbr::GeneratedClrTypeInfo[] {
-            new pbr::GeneratedClrTypeInfo(typeof(global::GUI_MPP.info.GenericMessage), global::GUI_MPP.info.GenericMessage.Parser, new[]{ "Type", "LoginRequest", "User", "Performances", "SearchRequest", "PurchaseRequest" }, new[]{ "Payload" }, null, null, null)
+            new pbr::GeneratedClrTypeInfo(typeof(global::GUI_MPP.info.GenericMessage), global::GUI_MPP.info.GenericMessage.Parser, new[]{ "Type", "LoginRequest", "User", "Performances", "SearchRequest", "PurchaseRequest", "PurchaseResponse" }, new[]{ "Payload" }, null, null, null)
           }));
     }
     #endregion
@@ -115,6 +117,9 @@ namespace GUI_MPP.info {
           break;
         case PayloadOneofCase.PurchaseRequest:
           PurchaseRequest = other.PurchaseRequest.Clone();
+          break;
+        case PayloadOneofCase.PurchaseResponse:
+          PurchaseResponse = other.PurchaseResponse.Clone();
           break;
       }
 
@@ -199,6 +204,18 @@ namespace GUI_MPP.info {
       }
     }
 
+    /// <summary>Field number for the "purchaseResponse" field.</summary>
+    public const int PurchaseResponseFieldNumber = 7;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::GUI_MPP.info.PurchaseResponse PurchaseResponse {
+      get { return payloadCase_ == PayloadOneofCase.PurchaseResponse ? (global::GUI_MPP.info.PurchaseResponse) payload_ : null; }
+      set {
+        payload_ = value;
+        payloadCase_ = value == null ? PayloadOneofCase.None : PayloadOneofCase.PurchaseResponse;
+      }
+    }
+
     private object payload_;
     /// <summary>Enum of possible cases for the "payload" oneof.</summary>
     public enum PayloadOneofCase {
@@ -208,6 +225,7 @@ namespace GUI_MPP.info {
       Performances = 4,
       SearchRequest = 5,
       PurchaseRequest = 6,
+      PurchaseResponse = 7,
     }
     private PayloadOneofCase payloadCase_ = PayloadOneofCase.None;
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -244,6 +262,7 @@ namespace GUI_MPP.info {
       if (!object.Equals(Performances, other.Performances)) return false;
       if (!object.Equals(SearchRequest, other.SearchRequest)) return false;
       if (!object.Equals(PurchaseRequest, other.PurchaseRequest)) return false;
+      if (!object.Equals(PurchaseResponse, other.PurchaseResponse)) return false;
       if (PayloadCase != other.PayloadCase) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
@@ -258,6 +277,7 @@ namespace GUI_MPP.info {
       if (payloadCase_ == PayloadOneofCase.Performances) hash ^= Performances.GetHashCode();
       if (payloadCase_ == PayloadOneofCase.SearchRequest) hash ^= SearchRequest.GetHashCode();
       if (payloadCase_ == PayloadOneofCase.PurchaseRequest) hash ^= PurchaseRequest.GetHashCode();
+      if (payloadCase_ == PayloadOneofCase.PurchaseResponse) hash ^= PurchaseResponse.GetHashCode();
       hash ^= (int) payloadCase_;
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
@@ -301,6 +321,10 @@ namespace GUI_MPP.info {
         output.WriteRawTag(50);
         output.WriteMessage(PurchaseRequest);
       }
+      if (payloadCase_ == PayloadOneofCase.PurchaseResponse) {
+        output.WriteRawTag(58);
+        output.WriteMessage(PurchaseResponse);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -335,6 +359,10 @@ namespace GUI_MPP.info {
         output.WriteRawTag(50);
         output.WriteMessage(PurchaseRequest);
       }
+      if (payloadCase_ == PayloadOneofCase.PurchaseResponse) {
+        output.WriteRawTag(58);
+        output.WriteMessage(PurchaseResponse);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -362,6 +390,9 @@ namespace GUI_MPP.info {
       }
       if (payloadCase_ == PayloadOneofCase.PurchaseRequest) {
         size += 1 + pb::CodedOutputStream.ComputeMessageSize(PurchaseRequest);
+      }
+      if (payloadCase_ == PayloadOneofCase.PurchaseResponse) {
+        size += 1 + pb::CodedOutputStream.ComputeMessageSize(PurchaseResponse);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -408,6 +439,12 @@ namespace GUI_MPP.info {
             PurchaseRequest = new global::GUI_MPP.info.PurchaseRequest();
           }
           PurchaseRequest.MergeFrom(other.PurchaseRequest);
+          break;
+        case PayloadOneofCase.PurchaseResponse:
+          if (PurchaseResponse == null) {
+            PurchaseResponse = new global::GUI_MPP.info.PurchaseResponse();
+          }
+          PurchaseResponse.MergeFrom(other.PurchaseResponse);
           break;
       }
 
@@ -479,6 +516,15 @@ namespace GUI_MPP.info {
             PurchaseRequest = subBuilder;
             break;
           }
+          case 58: {
+            global::GUI_MPP.info.PurchaseResponse subBuilder = new global::GUI_MPP.info.PurchaseResponse();
+            if (payloadCase_ == PayloadOneofCase.PurchaseResponse) {
+              subBuilder.MergeFrom(PurchaseResponse);
+            }
+            input.ReadMessage(subBuilder);
+            PurchaseResponse = subBuilder;
+            break;
+          }
         }
       }
     #endif
@@ -545,6 +591,15 @@ namespace GUI_MPP.info {
             }
             input.ReadMessage(subBuilder);
             PurchaseRequest = subBuilder;
+            break;
+          }
+          case 58: {
+            global::GUI_MPP.info.PurchaseResponse subBuilder = new global::GUI_MPP.info.PurchaseResponse();
+            if (payloadCase_ == PayloadOneofCase.PurchaseResponse) {
+              subBuilder.MergeFrom(PurchaseResponse);
+            }
+            input.ReadMessage(subBuilder);
+            PurchaseResponse = subBuilder;
             break;
           }
         }
